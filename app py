@@ -1,0 +1,43 @@
+
+import streamlit as st
+
+st.set_page_config(
+    page_title="Servo Motor Angles",
+    page_icon="⚙️",
+    layout="centered"
+)
+
+st.title("⚙️ Servo Motor Angles")
+st.write("Simulate controlling a servo motor using Arduino.")
+
+st.subheader("Servo Angle Control")
+
+angle = st.slider(
+    "Select servo angle",
+    min_value=0,
+    max_value=180,
+    value=90,
+    step=1
+)
+
+st.metric("Current Servo Angle", f"{angle}°")
+
+if angle == 0:
+    st.info("Servo is at 0°")
+elif angle == 90:
+    st.success("Servo is at 90°")
+elif angle == 180:
+    st.info("Servo is at 180°")
+else:
+    st.success(f"Servo is positioned at {angle}°")
+
+st.subheader("Custom Movement Sequence")
+
+sequence = [30, 90, 150, 180]
+
+st.write(" → ".join(f"{value}°" for value in sequence))
+
+st.caption(
+    "This app is a visual simulation only. "
+    "It does not directly control the physical Arduino servo."
+)
